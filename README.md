@@ -13,6 +13,5 @@ I am a student at Upgrad School of Technology , currently learning Git and GitHu
 - LMS : one line about it
 - CMS : one line about it 
 
-## Social Links
-- GitHub : https://github.com
-- LinkedIn : https://LinkdeIn.com
+## Contact
+- Email : priyanshusingh92@gmail.com
