@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs-check:
+    name: Docs & Privacy Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify no private or secret files are tracked
+        run: |
+          if git ls-files | grep -iE "(^|/)(\.env(\..+)?|local\.properties|google-services\.json|.*\.jks|.*\.keystore|.*\.pem|.*\.key)$" | grep -vE "\.env\.example$"; then
+            echo "::error::Sensitive file detected in git index!"
+            exit 1
+          fi
+          echo "Privacy check passed."
+      - name: Verify README exists
+        run: |
+          test -s README.md
+          echo "Docs check passed."
